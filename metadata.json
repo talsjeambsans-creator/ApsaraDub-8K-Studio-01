@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix ApsaraDub 8K Studio",
+  "description": "កម្មវិធីបកប្រែរឿងភាគចិនទៅជាភាសាខ្មែរដោយស្វ័យប្រវត្តិ ទំហំ 1920x1080 ជាមួយមុខងារអូសបន្លាយអត្ថបទតាមរលកសំឡេងតួអង្គ និងបញ្ចូលសំឡេងច្រើនបែបពី ApsaraVox Studio។",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

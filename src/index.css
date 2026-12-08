@@ -1,0 +1,1155 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", "Kantumruy Pro", system-ui, sans-serif;
+    --font-sans: "Kantumruy Pro", "Outfit", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0b0e14;
+    color: #f1f5f9;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom sleek studio scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d111a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #273247;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4b69;
+}
+
+@keyframes kineticChunkPop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.86);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes kineticWordJump {
+  0% {
+    transform: translateY(2px) scale(0.96);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.13);
+  }
+  100% {
+    transform: translateY(-3px) scale(1.08);
+  }
+}
+
+.animate-kinetic-chunk {
+  animation: kineticChunkPop 170ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-kinetic-word {
+  display: inline-block;
+  animation: kineticWordJump 150ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes logoSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes logoBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  30% {
+    transform: translate3d(0, -10px, 0) scale(1.04, 0.97);
+  }
+  55% {
+    transform: translate3d(0, 0, 0) scale(0.97, 1.03);
+  }
+  75% {
+    transform: translate3d(0, -4px, 0) scale(1.01, 0.99);
+  }
+}
+
+@keyframes logoSwing {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes logoShimmerSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  55%, 100% {
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+.animate-logo-float {
+  animation: logoFloat 2.8s ease-in-out infinite;
+}
+
+.animate-logo-pulse {
+  animation: logoPulse 2.1s ease-in-out infinite;
+}
+
+.animate-logo-spin {
+  animation: logoSpin 7s linear infinite;
+}
+
+.animate-logo-bounce {
+  animation: logoBounce 1.8s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.animate-logo-swing {
+  animation: logoSwing 2.6s ease-in-out infinite;
+  transform-origin: center top;
+}
+
+.animate-logo-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: logoShimmerSweep 2.6s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes adTickerScroll {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.animate-ad-ticker {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: adTickerScroll 16s linear infinite;
+}
+
+@keyframes adProductZoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.13);
+  }
+}
+
+@keyframes adBannerSlideIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-ad-zoom {
+  animation: adProductZoom 3.2s ease-in-out infinite;
+}
+
+.animate-ad-slide-in {
+  animation: adBannerSlideIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes tooltipZoomOut {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -14px) scale(0.38, 0.24);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(-50%, 5px) scale(0.92, 1.09);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(-50%, -1px) scale(1.035, 0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1, 1);
+  }
+}
+
+@keyframes dropletPopUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% + 14px)) scale(0.38, 0.24);
+  }
+  48% {
+    opacity: 1;
+    transform: translate(-50%, calc(-100% - 5px)) scale(0.92, 1.09);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(-50%, calc(-100% + 1px)) scale(1.035, 0.965);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -100%) scale(1, 1);
+  }
+}
+
+.animate-tooltip-zoom-out {
+  transform-origin: top center;
+  animation: tooltipZoomOut 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-droplet-pop-up {
+  transform-origin: bottom center;
+  animation: dropletPopUp 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* =========================================================
+   3D Crystal Water-Droplet Popup Panels & Button Tooltips
+   ========================================================= */
+.water-droplet-card {
+  position: relative;
+  border-radius: 36% 36% 48% 48% / 26% 26% 42% 42%;
+  border: 1px solid rgba(186, 230, 253, 0.45);
+  background:
+    radial-gradient(
+      ellipse 78% 42% at 32% 14%,
+      rgba(255, 255, 255, 0.36) 0%,
+      rgba(186, 230, 253, 0.14) 48%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    radial-gradient(
+      circle at 72% 86%,
+      var(--drop-caustic, rgba(56, 189, 248, 0.26)) 0%,
+      rgba(15, 23, 42, 0) 64%
+    ),
+    linear-gradient(
+      175deg,
+      rgba(18, 34, 58, 0.88) 0%,
+      rgba(10, 18, 32, 0.94) 60%,
+      rgba(8, 22, 40, 0.96) 100%
+    );
+  backdrop-filter: blur(20px) saturate(195%);
+  -webkit-backdrop-filter: blur(20px) saturate(195%);
+  box-shadow:
+    inset 0 2px 6px rgba(255, 255, 255, 0.56),
+    inset 0 -8px 16px var(--drop-caustic, rgba(56, 189, 248, 0.28)),
+    inset 4px 0 12px rgba(255, 255, 255, 0.12),
+    0 14px 32px rgba(2, 8, 23, 0.62),
+    0 0 22px var(--drop-glow, rgba(56, 189, 248, 0.28));
+}
+
+.water-droplet-card::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 18%;
+  width: 34%;
+  height: 7px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  transform: rotate(-4deg);
+  filter: blur(0.4px);
+  pointer-events: none;
+}
+
+.water-droplet-card::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 26%;
+  right: 26%;
+  height: 4px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--drop-rim, rgba(186, 230, 253, 0.55)) 0%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  pointer-events: none;
+}
+
+/* Larger floating menus shaped as plump liquid water-droplet glass panels */
+.water-droplet-panel {
+  border-radius: 26px 26px 38px 38px / 22px 22px 34px 34px;
+  border: 1px solid var(--drop-border, rgba(186, 230, 253, 0.42));
+  background:
+    radial-gradient(
+      ellipse 80% 24% at 28% 4%,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 55%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    radial-gradient(
+      circle at 78% 92%,
+      var(--drop-caustic, rgba(56, 189, 248, 0.2)) 0%,
+      rgba(15, 23, 42, 0) 58%
+    ),
+    linear-gradient(
+      178deg,
+      rgba(16, 26, 44, 0.94) 0%,
+      rgba(10, 15, 26, 0.97) 68%,
+      rgba(9, 20, 36, 0.98) 100%
+    );
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.42),
+    inset 0 -10px 22px var(--drop-caustic, rgba(56, 189, 248, 0.18)),
+    0 20px 44px rgba(2, 6, 23, 0.72),
+    0 0 28px var(--drop-glow, rgba(56, 189, 248, 0.22));
+}
+
+.water-droplet-panel::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 3px 50% 50% 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(24, 38, 62, 0.96) 55%
+  );
+  border-top: 1px solid var(--drop-border, rgba(186, 230, 253, 0.55));
+  border-left: 1px solid var(--drop-border, rgba(186, 230, 253, 0.55));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.water-droplet-tip-top {
+  position: absolute;
+  top: -7px;
+  width: 15px;
+  height: 15px;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 2px 50% 50% 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(30, 54, 88, 0.94) 55%
+  );
+  border-top: 1px solid var(--drop-border, rgba(186, 230, 253, 0.62));
+  border-left: 1px solid var(--drop-border, rgba(186, 230, 253, 0.62));
+  pointer-events: none;
+}
+
+.water-droplet-tip-bottom {
+  position: absolute;
+  bottom: -7px;
+  width: 15px;
+  height: 15px;
+  transform: translateX(-50%) rotate(225deg);
+  border-radius: 2px 50% 50% 50%;
+  background: linear-gradient(
+    135deg,
+    var(--drop-rim, rgba(125, 211, 252, 0.45)) 0%,
+    rgba(10, 22, 40, 0.96) 58%
+  );
+  border-top: 1px solid var(--drop-border, rgba(186, 230, 253, 0.52));
+  border-left: 1px solid var(--drop-border, rgba(186, 230, 253, 0.52));
+  pointer-events: none;
+}
+
+.water-droplet-sky {
+  --drop-border: rgba(125, 211, 252, 0.55);
+  --drop-caustic: rgba(56, 189, 248, 0.28);
+  --drop-glow: rgba(56, 189, 248, 0.3);
+  --drop-rim: rgba(186, 230, 253, 0.65);
+}
+
+.water-droplet-amber {
+  --drop-border: rgba(253, 224, 71, 0.5);
+  --drop-caustic: rgba(245, 158, 11, 0.26);
+  --drop-glow: rgba(245, 158, 11, 0.28);
+  --drop-rim: rgba(254, 240, 138, 0.62);
+}
+
+.water-droplet-emerald {
+  --drop-border: rgba(110, 231, 183, 0.5);
+  --drop-caustic: rgba(16, 185, 129, 0.26);
+  --drop-glow: rgba(16, 185, 129, 0.28);
+  --drop-rim: rgba(167, 243, 208, 0.62);
+}
+
+.water-droplet-violet {
+  --drop-border: rgba(216, 180, 254, 0.52);
+  --drop-caustic: rgba(168, 85, 247, 0.26);
+  --drop-glow: rgba(168, 85, 247, 0.28);
+  --drop-rim: rgba(233, 213, 255, 0.62);
+}
+
+.water-droplet-rose {
+  --drop-border: rgba(253, 164, 175, 0.52);
+  --drop-caustic: rgba(244, 63, 94, 0.26);
+  --drop-glow: rgba(244, 63, 94, 0.28);
+  --drop-rim: rgba(254, 205, 211, 0.62);
+}
+
+.water-droplet-slate {
+  --drop-border: rgba(186, 230, 253, 0.42);
+  --drop-caustic: rgba(56, 189, 248, 0.2);
+  --drop-glow: rgba(125, 211, 252, 0.22);
+  --drop-rim: rgba(226, 232, 240, 0.55);
+}
+
+@keyframes dropletTouchRipple {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.18);
+    border-width: 2.5px;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.8);
+    border-width: 1px;
+  }
+}
+
+.animate-droplet-ripple {
+  animation: dropletTouchRipple 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes microDropFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.12);
+    opacity: 1;
+  }
+}
+
+.animate-micro-drop {
+  animation: microDropFloat 2.1s ease-in-out infinite;
+}
+
+@keyframes runningLightSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.running-light-ring {
+  position: relative;
+  border-radius: 9999px;
+  padding: 2.5px;
+  overflow: hidden;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(245, 158, 11, 0.28);
+}
+
+.running-light-ring::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(245, 158, 11, 0.12) 0deg,
+    rgba(245, 158, 11, 0.16) 215deg,
+    #f59e0b 285deg,
+    #fef08a 325deg,
+    #38bdf8 348deg,
+    rgba(245, 158, 11, 0.12) 360deg
+  );
+  -webkit-mask: radial-gradient(circle, rgba(0, 0, 0, 0.16) 54%, rgba(0, 0, 0, 1) 66%);
+  mask: radial-gradient(circle, rgba(0, 0, 0, 0.16) 54%, rgba(0, 0, 0, 1) 66%);
+  animation: runningLightSpin 2.1s linear infinite;
+  pointer-events: none;
+}
+
+.running-light-ring-emerald {
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(16, 185, 129, 0.28);
+}
+
+.running-light-ring-emerald::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(16, 185, 129, 0.12) 0deg,
+    rgba(16, 185, 129, 0.16) 215deg,
+    #10b981 285deg,
+    #a7f3d0 325deg,
+    #38bdf8 348deg,
+    rgba(16, 185, 129, 0.12) 360deg
+  );
+}
+
+.running-light-ring-sky {
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(56, 189, 248, 0.28);
+}
+
+.running-light-ring-sky::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.12) 0deg,
+    rgba(56, 189, 248, 0.16) 215deg,
+    #38bdf8 285deg,
+    #bae6fd 325deg,
+    #f59e0b 348deg,
+    rgba(56, 189, 248, 0.12) 360deg
+  );
+}
+
+.running-light-ring-violet {
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(168, 85, 247, 0.28);
+}
+
+.running-light-ring-violet::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(168, 85, 247, 0.12) 0deg,
+    rgba(168, 85, 247, 0.16) 215deg,
+    #a855f7 285deg,
+    #e9d5ff 325deg,
+    #f59e0b 348deg,
+    rgba(168, 85, 247, 0.12) 360deg
+  );
+}
+
+.running-light-ring-rose {
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.55),
+    0 0 14px rgba(244, 63, 94, 0.28);
+}
+
+.running-light-ring-rose::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(244, 63, 94, 0.12) 0deg,
+    rgba(244, 63, 94, 0.16) 215deg,
+    #fb7185 285deg,
+    #fecdd3 325deg,
+    #f59e0b 348deg,
+    rgba(244, 63, 94, 0.12) 360deg
+  );
+}
+
+/* Dedicated luminous running-light ring around the large Apsara Logo */
+.apsara-logo-running-ring {
+  position: relative;
+  border-radius: 9999px;
+  padding: 3.5px;
+  overflow: hidden;
+  background: rgba(15, 20, 30, 0.9);
+  box-shadow:
+    0 0 22px rgba(245, 158, 11, 0.45),
+    0 0 38px rgba(251, 191, 36, 0.2),
+    0 8px 20px rgba(0, 0, 0, 0.65);
+}
+
+.apsara-logo-running-ring::before {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(245, 158, 11, 0.15) 0deg,
+    rgba(245, 158, 11, 0.22) 35deg,
+    #f59e0b 85deg,
+    #fef08a 120deg,
+    #ffffff 138deg,
+    #38bdf8 156deg,
+    rgba(245, 158, 11, 0.15) 185deg,
+    rgba(245, 158, 11, 0.2) 225deg,
+    #f59e0b 275deg,
+    #fef08a 310deg,
+    #ffffff 328deg,
+    #38bdf8 345deg,
+    rgba(245, 158, 11, 0.15) 360deg
+  );
+  animation: runningLightSpin 2.4s linear infinite;
+  pointer-events: none;
+}
+
+/* Modern 3D Clear Glass Orb Button */
+.glass-3d-orb {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.13) 32%,
+    rgba(148, 163, 184, 0.08) 58%,
+    rgba(15, 23, 42, 0.48) 84%,
+    rgba(2, 6, 23, 0.72) 100%
+  );
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.68),
+    inset 0 -5px 9px rgba(0, 0, 0, 0.58),
+    inset 0 0 10px rgba(255, 255, 255, 0.18),
+    0 6px 14px rgba(0, 0, 0, 0.48);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.glass-3d-orb::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 16%;
+  right: 16%;
+  height: 44%;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.64) 0%,
+    rgba(255, 255, 255, 0.16) 58%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.glass-3d-orb::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 22%;
+  right: 22%;
+  height: 24%;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0) 75%
+  );
+  pointer-events: none;
+}
+
+.glass-3d-orb:hover {
+  border-color: rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.8),
+    inset 0 -5px 9px rgba(0, 0, 0, 0.48),
+    inset 0 0 14px rgba(255, 255, 255, 0.3),
+    0 8px 18px rgba(0, 0, 0, 0.56);
+}
+
+.glass-3d-orb:active {
+  transform: translateY(1px) scale(0.95);
+  box-shadow:
+    inset 0 1px 3px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 5px rgba(0, 0, 0, 0.65),
+    0 2px 6px rgba(0, 0, 0, 0.52);
+}
+
+.glass-3d-orb > * {
+  position: relative;
+  z-index: 1;
+}
+
+.glass-3d-orb-amber {
+  border-color: rgba(253, 230, 138, 0.48);
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(245, 158, 11, 0.22) 38%,
+    rgba(15, 23, 42, 0.45) 82%,
+    rgba(2, 6, 23, 0.68) 100%
+  );
+}
+
+.glass-3d-orb-emerald {
+  border-color: rgba(167, 243, 208, 0.48);
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(16, 185, 129, 0.22) 38%,
+    rgba(15, 23, 42, 0.45) 82%,
+    rgba(2, 6, 23, 0.68) 100%
+  );
+}
+
+.glass-3d-orb-sky {
+  border-color: rgba(186, 230, 253, 0.48);
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(56, 189, 248, 0.22) 38%,
+    rgba(15, 23, 42, 0.45) 82%,
+    rgba(2, 6, 23, 0.68) 100%
+  );
+}
+
+.glass-3d-orb-violet {
+  border-color: rgba(233, 213, 255, 0.48);
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(168, 85, 247, 0.22) 38%,
+    rgba(15, 23, 42, 0.45) 82%,
+    rgba(2, 6, 23, 0.68) 100%
+  );
+}
+
+.glass-3d-orb-rose {
+  border-color: rgba(254, 205, 211, 0.48);
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(244, 63, 94, 0.25) 38%,
+    rgba(15, 23, 42, 0.45) 82%,
+    rgba(2, 6, 23, 0.68) 100%
+  );
+}
+
+.glass-3d-select {
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: radial-gradient(
+    circle at 30% 20%,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.1) 38%,
+    rgba(15, 23, 42, 0.56) 86%,
+    rgba(2, 6, 23, 0.78) 100%
+  );
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  box-shadow:
+    inset 0 1.5px 3px rgba(255, 255, 255, 0.58),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* =========================================================
+   5 App Panel Themes (data-panel-theme)
+   ========================================================= */
+
+/* 2. Crystal Glass 3D */
+:root[data-panel-theme="crystal"] .bg-\[\#0B0E14\] {
+  background: radial-gradient(circle at 20% 10%, #102542 0%, #070e1a 55%, #040811 100%);
+}
+:root[data-panel-theme="crystal"] .bg-\[\#0F141E\],
+:root[data-panel-theme="crystal"] .bg-\[\#0F141E\]\/95 {
+  background-color: rgba(14, 28, 50, 0.78);
+  backdrop-filter: blur(18px) saturate(170%);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  border-color: rgba(125, 211, 252, 0.22);
+}
+:root[data-panel-theme="crystal"] .bg-\[\#121722\],
+:root[data-panel-theme="crystal"] .bg-\[\#101520\],
+:root[data-panel-theme="crystal"] .bg-\[\#0E131D\] {
+  background: linear-gradient(165deg, rgba(22, 42, 74, 0.76) 0%, rgba(10, 20, 38, 0.86) 100%);
+  backdrop-filter: blur(18px) saturate(175%);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  border-color: rgba(125, 211, 252, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 10px 28px rgba(2, 8, 23, 0.45);
+}
+
+/* 3. Royal Gold Noir */
+:root[data-panel-theme="royal"] .bg-\[\#0B0E14\] {
+  background: radial-gradient(circle at 50% 0%, #1d150c 0%, #0b0907 60%, #060504 100%);
+}
+:root[data-panel-theme="royal"] .bg-\[\#0F141E\],
+:root[data-panel-theme="royal"] .bg-\[\#0F141E\]\/95 {
+  background-color: rgba(24, 18, 11, 0.94);
+  border-color: rgba(245, 158, 11, 0.24);
+}
+:root[data-panel-theme="royal"] .bg-\[\#121722\],
+:root[data-panel-theme="royal"] .bg-\[\#101520\],
+:root[data-panel-theme="royal"] .bg-\[\#0E131D\] {
+  background: linear-gradient(165deg, #1d160e 0%, #120d08 100%);
+  border-color: rgba(245, 158, 11, 0.24);
+  box-shadow: inset 0 1px 0 rgba(253, 230, 138, 0.1), 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+
+/* 4. Cyber Neon Indigo */
+:root[data-panel-theme="cyber"] .bg-\[\#0B0E14\] {
+  background: radial-gradient(circle at 80% 10%, #1a103d 0%, #09081c 58%, #050510 100%);
+}
+:root[data-panel-theme="cyber"] .bg-\[\#0F141E\],
+:root[data-panel-theme="cyber"] .bg-\[\#0F141E\]\/95 {
+  background-color: rgba(15, 12, 38, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+:root[data-panel-theme="cyber"] .bg-\[\#121722\],
+:root[data-panel-theme="cyber"] .bg-\[\#101520\],
+:root[data-panel-theme="cyber"] .bg-\[\#0E131D\] {
+  background: linear-gradient(165deg, rgba(24, 18, 56, 0.88) 0%, rgba(11, 10, 28, 0.94) 100%);
+  border-color: rgba(139, 92, 246, 0.3);
+  box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.14), 0 10px 28px rgba(10, 4, 30, 0.6);
+}
+
+/* 5. Emerald Jade Studio */
+:root[data-panel-theme="emerald"] .bg-\[\#0B0E14\] {
+  background: radial-gradient(circle at 25% 15%, #0b241d 0%, #05110e 60%, #030a08 100%);
+}
+:root[data-panel-theme="emerald"] .bg-\[\#0F141E\],
+:root[data-panel-theme="emerald"] .bg-\[\#0F141E\]\/95 {
+  background-color: rgba(8, 25, 20, 0.92);
+  border-color: rgba(52, 211, 153, 0.24);
+}
+:root[data-panel-theme="emerald"] .bg-\[\#121722\],
+:root[data-panel-theme="emerald"] .bg-\[\#101520\],
+:root[data-panel-theme="emerald"] .bg-\[\#0E131D\] {
+  background: linear-gradient(165deg, #0d261f 0%, #071713 100%);
+  border-color: rgba(52, 211, 153, 0.24);
+  box-shadow: inset 0 1px 0 rgba(167, 243, 208, 0.1), 0 10px 26px rgba(0, 12, 8, 0.55);
+}
+
+/* =========================================================
+   5 Button Styles (data-button-style)
+   ========================================================= */
+
+/* 2. Neon Glow Ring */
+:root[data-button-style="neon"] .glass-3d-orb,
+:root[data-button-style="neon"] .glass-3d-select {
+  border-color: rgba(56, 189, 248, 0.72);
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(14, 165, 233, 0.24) 0%,
+    rgba(15, 23, 42, 0.88) 65%,
+    rgba(2, 6, 23, 0.98) 100%
+  );
+  box-shadow:
+    0 0 12px rgba(56, 189, 248, 0.42),
+    inset 0 0 10px rgba(56, 189, 248, 0.28);
+}
+:root[data-button-style="neon"] .glass-3d-orb::before {
+  opacity: 0.25;
+}
+:root[data-button-style="neon"] .glass-3d-orb:hover {
+  border-color: rgba(125, 211, 252, 0.95);
+  box-shadow:
+    0 0 18px rgba(56, 189, 248, 0.68),
+    inset 0 0 14px rgba(125, 211, 252, 0.36);
+}
+:root[data-button-style="neon"] .glass-3d-orb-amber {
+  border-color: rgba(251, 191, 36, 0.8);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.48), inset 0 0 10px rgba(245, 158, 11, 0.3);
+}
+:root[data-button-style="neon"] .glass-3d-orb-emerald {
+  border-color: rgba(52, 211, 153, 0.8);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.48), inset 0 0 10px rgba(16, 185, 129, 0.3);
+}
+:root[data-button-style="neon"] .glass-3d-orb-violet {
+  border-color: rgba(192, 132, 252, 0.8);
+  box-shadow: 0 0 14px rgba(168, 85, 247, 0.48), inset 0 0 10px rgba(168, 85, 247, 0.3);
+}
+:root[data-button-style="neon"] .glass-3d-orb-rose {
+  border-color: rgba(251, 113, 133, 0.8);
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.48), inset 0 0 10px rgba(244, 63, 94, 0.3);
+}
+
+/* 3. Luxury Metallic Gold 3D */
+:root[data-button-style="gold"] .glass-3d-orb,
+:root[data-button-style="gold"] .glass-3d-select {
+  border-color: rgba(252, 211, 77, 0.65);
+  background: linear-gradient(
+    155deg,
+    rgba(253, 230, 138, 0.34) 0%,
+    rgba(217, 119, 6, 0.3) 38%,
+    rgba(41, 26, 8, 0.86) 84%,
+    rgba(18, 11, 4, 0.96) 100%
+  );
+  box-shadow:
+    inset 0 2px 4px rgba(254, 243, 199, 0.65),
+    inset 0 -4px 8px rgba(69, 26, 3, 0.78),
+    0 6px 14px rgba(0, 0, 0, 0.56);
+}
+:root[data-button-style="gold"] .glass-3d-orb:hover {
+  border-color: rgba(254, 240, 138, 0.92);
+  box-shadow:
+    inset 0 2px 5px rgba(254, 249, 195, 0.82),
+    inset 0 -4px 8px rgba(69, 26, 3, 0.7),
+    0 6px 18px rgba(245, 158, 11, 0.35);
+}
+
+/* 4. Minimal Matte Frosted */
+:root[data-button-style="minimal"] .glass-3d-orb,
+:root[data-button-style="minimal"] .glass-3d-select {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+:root[data-button-style="minimal"] .glass-3d-orb::before,
+:root[data-button-style="minimal"] .glass-3d-orb::after {
+  opacity: 0;
+}
+:root[data-button-style="minimal"] .glass-3d-orb:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+:root[data-button-style="minimal"] .glass-3d-orb-amber {
+  background: rgba(245, 158, 11, 0.22);
+  border-color: rgba(251, 191, 36, 0.5);
+}
+:root[data-button-style="minimal"] .glass-3d-orb-emerald {
+  background: rgba(16, 185, 129, 0.22);
+  border-color: rgba(52, 211, 153, 0.5);
+}
+:root[data-button-style="minimal"] .glass-3d-orb-sky {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(125, 211, 252, 0.5);
+}
+:root[data-button-style="minimal"] .glass-3d-orb-violet {
+  background: rgba(168, 85, 247, 0.22);
+  border-color: rgba(192, 132, 252, 0.5);
+}
+:root[data-button-style="minimal"] .glass-3d-orb-rose {
+  background: rgba(244, 63, 94, 0.22);
+  border-color: rgba(251, 113, 133, 0.5);
+}
+
+/* 5. 3D Clear Glass Rounded Square / Squircle */
+:root[data-button-style="square3d"] .running-light-ring {
+  border-radius: 14px;
+}
+:root[data-button-style="square3d"] .glass-3d-orb {
+  border-radius: 12px;
+}
+:root[data-button-style="square3d"] .glass-3d-orb::before {
+  border-radius: 10px;
+  left: 10%;
+  right: 10%;
+}
+:root[data-button-style="square3d"] .glass-3d-select {
+  border-radius: 11px;
+}
+
+/* =========================================================
+   Waterfall Reveal Animation for Collapsible Timeline Panel
+   ========================================================= */
+.timeline-waterfall-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translate3d(0, -10px, 0) scaleY(0.96);
+  transform-origin: top center;
+  clip-path: inset(0 0 100% 0 round 0 0 10px 10px);
+  pointer-events: none;
+  transition:
+    grid-template-rows 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-waterfall-shell.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scaleY(1);
+  clip-path: inset(0 0 0% 0 round 0 0 10px 10px);
+  pointer-events: auto;
+}
+
+.timeline-waterfall-inner {
+  overflow: hidden;
+  position: relative;
+}
+
+@keyframes waterfallVeilDrop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -105%, 0) scaleY(1.15);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 130%, 0) scaleY(0.9);
+  }
+}
+
+.timeline-waterfall-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0) 0%,
+    rgba(56, 189, 248, 0.16) 28%,
+    rgba(186, 230, 253, 0.28) 52%,
+    rgba(245, 158, 11, 0.14) 72%,
+    rgba(56, 189, 248, 0) 100%
+  );
+  animation: waterfallVeilDrop 720ms cubic-bezier(0.18, 0.86, 0.32, 1) forwards;
+}
+
+@keyframes waterfallTierCascade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0) scaleY(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scaleY(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scaleY(1);
+  }
+}
+
+.timeline-waterfall-shell.is-open .timeline-wf-tier {
+  transform-origin: top center;
+  animation: waterfallTierCascade 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--wf-delay, 0ms);
+}
+
+@keyframes waterfallEdgeFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.timeline-waterfall-edge {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.08) 0%,
+    rgba(56, 189, 248, 0.55) 25%,
+    rgba(251, 191, 36, 0.55) 50%,
+    rgba(56, 189, 248, 0.55) 75%,
+    rgba(56, 189, 248, 0.08) 100%
+  );
+  background-size: 200% 100%;
+  animation: waterfallEdgeFlow 4.2s linear infinite;
+}
+
+@keyframes waterfallDropBounce {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+.animate-waterfall-hint {
+  animation: waterfallDropBounce 1.7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-float,
+  .animate-logo-pulse,
+  .animate-logo-spin,
+  .animate-logo-bounce,
+  .animate-logo-swing,
+  .animate-logo-shimmer::after,
+  .animate-ad-ticker,
+  .animate-ad-zoom,
+  .animate-ad-slide-in,
+  .animate-tooltip-zoom-out,
+  .animate-droplet-pop-up,
+  .animate-droplet-ripple,
+  .animate-micro-drop,
+  .running-light-ring::before,
+  .running-light-ring-emerald::before,
+  .running-light-ring-sky::before,
+  .running-light-ring-violet::before,
+  .running-light-ring-rose::before,
+  .apsara-logo-running-ring::before,
+  .timeline-waterfall-veil,
+  .timeline-waterfall-edge,
+  .animate-waterfall-hint,
+  .timeline-waterfall-shell.is-open .timeline-wf-tier {
+    animation: none;
+  }
+  .timeline-waterfall-shell {
+    transition: none;
+  }
+}
